@@ -1,0 +1,16 @@
+Tambahkan blok ini di dalam match /databases/{database}/documents pada Firestore Rules yang sudah ada.
+Jangan mengganti atau menghapus rules koleksi lain.
+
+match /klaim_kupon/{klaimId} {
+  allow read: if request.auth != null;
+  allow create: if request.auth != null
+    && request.resource.data.dibuat_oleh == request.auth.uid
+    && request.resource.data.id == klaimId
+    && request.resource.data.id_penjual is string
+    && request.resource.data.nama_penjual is string
+    && request.resource.data.tanggal_klaim is string
+    && request.resource.data.jumlah_nota is int
+    && request.resource.data.total_nilai is int
+    && request.resource.data.total_kupon is number;
+  allow update, delete: if false;
+}
